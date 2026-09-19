@@ -1,7 +1,6 @@
-﻿Slow down There
+﻿Into the Wilderness
 ---
 
-- Added smart halting
-  - Minecarts will now intelligently stop at the end of a line of unpowered rails or at the top of an unpowered slope.
-  - Only applies to minecarts using the new physics as to not break redstone.
-  - Enabled by default, but can be disabled.
+- Updated to 26.3
+- Known issue;
+  - Due to changes to recipe handling, the optional cheaper rail recipes do **not** replace the vanilla recipe, but are added beside it. 

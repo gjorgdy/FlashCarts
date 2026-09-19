@@ -84,10 +84,8 @@ public class BlockDisplayEntityHandler {
             );
         } else {
             player.connection.send(
-                new ClientboundEntityPositionSyncPacket(
-                    displayEntity.getId(),
-                    PositionMoveRotation.of(displayEntity),
-                    true
+                ClientboundEntityPositionSyncPacket.of(
+                    displayEntity
                 )
             );
         }

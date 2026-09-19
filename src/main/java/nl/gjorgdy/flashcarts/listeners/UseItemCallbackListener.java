@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import nl.gjorgdy.flashcarts.interfaces.ISelectionHolder;
 import nl.gjorgdy.flashcarts.utils.PlayerUtils;
@@ -20,7 +21,7 @@ public class UseItemCallbackListener implements UseItemCallback {
         if (player instanceof ISelectionHolder selectionHolder) {
             if (selectionHolder.flashCarts$getStartPointPos() != null) {
                 clear(player, selectionHolder);
-                player.swing(hand, true);
+                player.swing(hand, SwingAnimation.DEFAULT, true);
                 return InteractionResult.SUCCESS;
             }
         }
@@ -32,7 +33,7 @@ public class UseItemCallbackListener implements UseItemCallback {
         if (player instanceof ServerPlayer splayer) {
             splayer.sendOverlayMessage(Component.literal("§6Cleared selection"));
             PlayerUtils.playDirectSound(splayer, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS);
-            splayer.swing(InteractionHand.MAIN_HAND);
+            splayer.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
         }
     }
 

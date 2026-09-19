@@ -78,7 +78,7 @@ public abstract class RailUtils {
             step = new Vec3i(0, 0, Integer.signum(endPos.getZ() - startPos.getZ()));
         }
         var path = new LinkedList<Vec3i>();
-        var currentPos = new BlockPos(startPos);
+        var currentPos = new BlockPos(startPos.getX(), startPos.getY(), startPos.getZ());
         var _step = new Vec3i(step.getX(), step.getY(), step.getZ());
         while (!currentPos.equals(endPos)) {
             currentPos = currentPos.offset(step);

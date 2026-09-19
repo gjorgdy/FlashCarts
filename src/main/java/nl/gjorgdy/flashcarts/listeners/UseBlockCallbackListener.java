@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.phys.BlockHitResult;
@@ -43,7 +44,7 @@ public class UseBlockCallbackListener implements UseBlockCallback {
                 var blockPos = blockHit.getBlockPos();
                 var blockState = level.getBlockState(blockPos);
                 if (player instanceof ServerPlayer serverPlayer && RailUtils.place(serverPlayer, itemStack, blockState, blockPos)) {
-                    player.swing(interactionHand, true);
+                    player.swing(interactionHand, SwingAnimation.DEFAULT, true);
                     return InteractionResult.SUCCESS;
                 }
             }
@@ -53,7 +54,7 @@ public class UseBlockCallbackListener implements UseBlockCallback {
             if (player instanceof ISelectionHolder selectionHolder && selectionHolder.flashCarts$isStartPointSet()) {
                 if (player.isCrouching()) {
                     clear(player, selectionHolder);
-                    player.swing(interactionHand, true);
+                    player.swing(interactionHand, SwingAnimation.DEFAULT, true);
                     return InteractionResult.SUCCESS;
                 }
                 return buildSelection(player, selectionHolder, level, interactionHand, blockHit);
@@ -65,7 +66,7 @@ public class UseBlockCallbackListener implements UseBlockCallback {
     private static InteractionResult buildSelection(@NonNull Player player, ISelectionHolder selectionHolder, @NonNull Level level, @NonNull InteractionHand interactionHand, @NonNull BlockHitResult blockHit) {
         if (selectionHolder.flashCarts$getStartPointLevel() != level) {
             player.sendOverlayMessage(Component.literal("§cNo valid rail path found!"));
-            player.swing(interactionHand, true);
+            player.swing(interactionHand, SwingAnimation.DEFAULT, true);
             return InteractionResult.FAIL;
         }
         var startPos = selectionHolder.flashCarts$getStartPointPos();
@@ -78,7 +79,7 @@ public class UseBlockCallbackListener implements UseBlockCallback {
 
         if (!path.isValid()) {
             player.sendOverlayMessage(Component.literal("§cNo valid rail path found!"));
-            player.swing(interactionHand, true);
+            player.swing(interactionHand, SwingAnimation.DEFAULT, true);
             return InteractionResult.FAIL;
         } else {
             int i = 0;
@@ -98,7 +99,7 @@ public class UseBlockCallbackListener implements UseBlockCallback {
 
         if (player instanceof ServerPlayer splayer) {
             PlayerUtils.playDirectSound(splayer, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS);
-            splayer.swing(interactionHand);
+            splayer.swing(interactionHand, SwingAnimation.DEFAULT, true);
         }
         selectionHolder.flashCarts$clearStartPoint();
         return InteractionResult.SUCCESS;
@@ -110,7 +111,7 @@ public class UseBlockCallbackListener implements UseBlockCallback {
             if (player instanceof ServerPlayer splayer) {
                 splayer.sendOverlayMessage(Component.literal("§aStart point set, place a rail to build"));
                 PlayerUtils.playDirectSound(splayer, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS);
-                splayer.swing(InteractionHand.MAIN_HAND);
+                splayer.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
             }
         }
     }
@@ -120,7 +121,7 @@ public class UseBlockCallbackListener implements UseBlockCallback {
         if (player instanceof ServerPlayer splayer) {
             splayer.sendOverlayMessage(Component.literal("§6Cleared selection"));
             PlayerUtils.playDirectSound(splayer, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS);
-            splayer.swing(InteractionHand.MAIN_HAND);
+            splayer.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
         }
     }
 

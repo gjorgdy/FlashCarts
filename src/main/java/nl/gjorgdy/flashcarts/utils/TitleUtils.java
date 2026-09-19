@@ -7,6 +7,7 @@ import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 
 import java.util.Arrays;
 
@@ -17,11 +18,12 @@ public abstract class TitleUtils {
     }
 
     public static void sendTitle(ServerPlayer player, SignBlockEntity sign, boolean reapply) {
-        var lines = Arrays.stream(sign.getText(true).getMessages(false))
+        var lines = sign.getText(SignTextSlot.FRONT).getMessages(false)
+                .stream()
                 .map(Component::getString)
                 .filter(s -> !s.isBlank())
                 .toList();
-        var signColor = sign.getText(true).getColor();
+        var signColor = sign.getText(SignTextSlot.FRONT).getColor();
         var color = signColor == DyeColor.BLACK ? DyeColor.WHITE.getTextColor() : signColor.getTextColor();
         if (!lines.isEmpty()) {
             player.connection.send(new ClientboundSetTitlesAnimationPacket(reapply ? 0 : 20, 60, 20));
