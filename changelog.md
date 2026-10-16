@@ -1,6 +1,4 @@
-﻿Into the Wilderness
+﻿Too Many Installs
 ---
 
-- Updated to 26.3
-- Known issue;
-  - Due to changes to recipe handling, the optional cheaper rail recipes do **not** replace the vanilla recipe, but are added beside it. 
+- Fixed an issue where minecarts would not appear to move if the mod is installed on the client and the server.
