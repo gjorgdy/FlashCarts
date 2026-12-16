@@ -3,8 +3,8 @@ package nl.gjorgdy.flashcarts.config;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 import nl.gjorgdy.flashcarts.Flashcarts;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -19,7 +19,7 @@ public class ConfigResourceCondition implements ResourceCondition {
     }
 
     @Override
-    public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfoLookup) {
+    public boolean test(HolderGetter.@Nullable Provider registryInfo) {
         return Flashcarts.config.areCheaperRecipesEnabled();
     }
 

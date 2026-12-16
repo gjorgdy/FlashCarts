@@ -47,7 +47,9 @@ public abstract class RailUtils {
                 movedVertically = true;
                 depth++;
             } else {
-                return ItemUtils.place(railItem, player, pos, SoundEvents.METAL_PLACE);
+                var sound = SoundEvents.METAL.placeSound();
+                if (sound.isEmpty()) return false;
+                return ItemUtils.place(railItem, player, pos, sound.get().value());
             }
         }
         // if block in way

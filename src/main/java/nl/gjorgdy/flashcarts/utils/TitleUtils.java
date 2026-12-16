@@ -24,7 +24,7 @@ public abstract class TitleUtils {
                 .filter(s -> !s.isBlank())
                 .toList();
         var signColor = sign.getText(SignTextSlot.FRONT).getColor();
-        var color = signColor == DyeColor.BLACK ? DyeColor.WHITE.getTextColor() : signColor.getTextColor();
+        var color = signColor == DyeColor.BLACK ? DyeColor.WHITE.getId() : signColor.getId();
         if (!lines.isEmpty()) {
             player.connection.send(new ClientboundSetTitlesAnimationPacket(reapply ? 0 : 20, 60, 20));
             player.connection.send(
