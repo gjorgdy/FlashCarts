@@ -1,4 +1,5 @@
-﻿Too Many Installs
+﻿Hopefully There Is no Ice on the Tracks
 ---
 
-- Fixed an issue where minecarts would not appear to move if the mod is installed on the client and the server.
+- Updated to 26.4
+- Fixed cheaper rail recipes loading besides vanilla recipes
