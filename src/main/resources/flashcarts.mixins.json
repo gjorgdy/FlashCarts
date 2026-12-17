@@ -12,6 +12,7 @@
     "EntityMixin",
     "NewMinecartBehaviorMixin",
     "OldMinecartBehaviorMixin",
+    "ResourceManagerRegistryLoadTaskMixin",
     "ServerConfigurationPacketListenerImplMixin",
     "ServerEntityMixin",
     "ServerPlayerMixin",
